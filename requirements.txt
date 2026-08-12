@@ -1,0 +1,9 @@
+# Exact versions the library and both demo notebooks were verified with,
+# on CPython 3.10.11 (Windows). pyproject.toml carries the wider ranges the
+# package actually supports; this file pins one known-good combination.
+#
+# Also verified on CPython 3.12.0 with scikit-learn 1.9.1, matplotlib 3.11.2
+# and numpy 2.5.5.
+scikit-learn==1.2.2
+matplotlib==3.10.6
+numpy==1.26.4

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visualearn"
+version = "0.1.0"
+description = "See what your scikit-learn models are thinking - colourful, animated teaching visualisations."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Madhav Gupta"}]
+keywords = ["scikit-learn", "machine-learning", "visualisation", "teaching", "matplotlib"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    # matplotlib 3.6 is the real floor: the library uses
+    # Figure.set_layout_engine and Figure.legend(ncols=...).
+    "scikit-learn>=1.1",
+    "matplotlib>=3.6",
+    "numpy>=1.20",
+]
+
+[project.urls]
+Repository = "https://github.com/madhav-gupta-ai/visualearn"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+notebooks = ["jupyter>=1", "nbformat>=5", "nbconvert>=7", "ipykernel>=6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Some tests inspect a single animation frame and never render the whole clip.
+filterwarnings = ["ignore:Animation was deleted without rendering:UserWarning"]
